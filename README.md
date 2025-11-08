@@ -9,6 +9,24 @@
 
 ---
 
+## 📄 Relatório Técnico
+
+O relatório técnico completo está disponível no arquivo:
+
+**📄 [RELATORIO_TECNICO.md](RELATORIO_TECNICO.md)**
+
+O relatório contém:
+
+- **Metodologia de Implementação:** Detalhamento das arquiteturas RMI e Socket, sistema de mineração, validação SHA-1 e processamento paralelo
+- **Testes e Resultados:** Testes realizados em ambos os projetos, cenários testados e resultados obtidos
+- **Instruções de Compilação e Execução:** Guia completo para compilar e executar os projetos em diferentes plataformas
+- **Análise de Resultados:** Comparação entre tecnologias, análise de performance e robustez dos sistemas
+- **Conclusão:** Resumo dos principais resultados e aprendizados
+
+O relatório está formatado em Markdown e pode ser convertido para PDF utilizando ferramentas como Pandoc ou editores online.
+
+---
+
 ## Resumo do Projeto
 
 Este projeto implementa dois sistemas distribuídos desenvolvidos em Java, demonstrando diferentes abordagens de comunicação remota e processamento paralelo:
@@ -122,24 +140,6 @@ scripts\minerador\windows\executar-minerador-cliente.bat
 ./scripts/minerador/linux-mac/executar-minerador-servidor.sh
 ./scripts/minerador/linux-mac/executar-minerador-cliente.sh
 ```
-
----
-
-## Relatório Técnico
-
-O relatório técnico completo está disponível no arquivo:
-
-**📄 [RELATORIO_TECNICO.md](RELATORIO_TECNICO.md)**
-
-O relatório contém:
-
-- **Metodologia de Implementação:** Detalhamento das arquiteturas RMI e Socket, sistema de mineração, validação SHA-1 e processamento paralelo
-- **Testes e Resultados:** Testes realizados em ambos os projetos, cenários testados e resultados obtidos
-- **Instruções de Compilação e Execução:** Guia completo para compilar e executar os projetos em diferentes plataformas
-- **Análise de Resultados:** Comparação entre tecnologias, análise de performance e robustez dos sistemas
-- **Conclusão:** Resumo dos principais resultados e aprendizados
-
-O relatório está formatado em Markdown e pode ser convertido para PDF utilizando ferramentas como Pandoc ou editores online.
 
 ---
 
