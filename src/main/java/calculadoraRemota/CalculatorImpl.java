@@ -28,20 +28,20 @@ public class CalculatorImpl extends UnicastRemoteObject implements calculadora {
 
     @Override
     public double div(double a, double b) throws RemoteException {
-        if (b == 0) throw new RemoteException("Divisão por zero");
+        if (b == 0) throw new RemoteException("Divisao por zero");
         return a / b;
     }
 
     public static void main(String[] args) {
         try {
-            // opcionalmente hostname, porta e nome podem vir via args
+            // opcionalmente hostname, porta e nome podem vir via args -> fora da maquina
             String hostname = (args.length >= 1) ? args[0] : obterEnderecoIP();
             int port = (args.length >= 2) ? Integer.parseInt(args[1]) : 1099;
             String serviceName = (args.length >= 3) ? args[2] : "CalculatorService";
 
-            // Configura propriedades do sistema para RMI
-            // Se hostname nao for localhost, configura para aceitar conexoes remotas
-            // O registry aceita conexoes de qualquer IP por padrao
+            // Configura propriedades do sistema para RMI (local = somente mauqina -> maquina)
+            // Se hostname nao for localhost -> configura para aceitar conexoes remotas
+            // O registry ja aceita conexoes para qualquer ip
             if (!hostname.equals("localhost")) {
                 System.setProperty("java.rmi.server.hostname", hostname);
             }

@@ -101,7 +101,6 @@ public class ServicoMineradorImpl extends UnicastRemoteObject implements Servico
         if (transacao == null) {
             return "ID de transacao invalido";
         }
-        
         int status = transacao.estaResolvida() ? 0 : 1;
         String solucao = transacao.getSolucao() != null ? transacao.getSolucao() : "N/A";
         int desafio = transacao.getDesafio();
@@ -112,7 +111,6 @@ public class ServicoMineradorImpl extends UnicastRemoteObject implements Servico
         return String.format("Status: %s | Desafio: %d | Solucao: %s | Vencedor: %s",
                 statusTexto, desafio, solucao, vencedorTexto);
     }
-    
     private boolean validarSolucao(String solucao, int desafio) {
         try {
             MessageDigest md = MessageDigest.getInstance("SHA-1");
@@ -123,7 +121,6 @@ public class ServicoMineradorImpl extends UnicastRemoteObject implements Servico
                 if (bitsVerificados >= desafio) {
                     break;
                 }
-                
                 for (int bit = 7; bit >= 0 && bitsVerificados < desafio; bit--) {
                     int mask = 1 << bit;
                     if ((b & mask) != 0) {
@@ -162,9 +159,10 @@ public class ServicoMineradorImpl extends UnicastRemoteObject implements Servico
                     }
                 }
             }
-            
-            // Se hostname nao for localhost, configura para aceitar conexoes remotas
-            // O registry aceita conexoes de qualquer IP por padrao
+
+            // Configura propriedades do sistema para RMI (local = somente mauqina -> maquina)
+            // Se hostname nao for localhost -> configura para aceitar conexoes remotas
+            // O registry ja aceita conexoes para qualquer ip
             if (!hostname.equals("localhost")) {
                 System.setProperty("java.rmi.server.hostname", hostname);
             }

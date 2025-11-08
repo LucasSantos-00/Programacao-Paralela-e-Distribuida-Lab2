@@ -252,14 +252,12 @@ public class ClienteMinerador {
                     break;
                 }
             }
-            
             try {
                 Thread.sleep(100);
             } catch (InterruptedException e) {
                 break;
             }
         }
-        
         for (Thread thread : threads) {
             try {
                 thread.join(1000);
@@ -341,7 +339,6 @@ class BuscadorSolucao implements Runnable {
                 System.out.println("[MINERACAO] Thread " + idThread + " encontrou solucao apos " + String.format("%,d", iteracoes) + " tentativas!");
                 break;
             }
-            
             contador += numThreads;
             iteracoes++;
             
@@ -353,7 +350,6 @@ class BuscadorSolucao implements Runnable {
     
     private boolean validarSolucao(String solucao, int desafio) {
         if (md == null) return false;
-        
         try {
             md.reset();
             md.update(solucao.getBytes());
@@ -364,7 +360,6 @@ class BuscadorSolucao implements Runnable {
                 if (bitsVerificados >= desafio) {
                     break;
                 }
-                
                 for (int bit = 7; bit >= 0 && bitsVerificados < desafio; bit--) {
                     int mask = 1 << bit;
                     if ((b & mask) != 0) {
@@ -373,13 +368,12 @@ class BuscadorSolucao implements Runnable {
                     bitsVerificados++;
                 }
             }
-            
             return bitsVerificados >= desafio;
         } catch (Exception e) {
             return false;
         }
     }
-    
+
     public boolean foiEncontrada() {
         return encontrada;
     }

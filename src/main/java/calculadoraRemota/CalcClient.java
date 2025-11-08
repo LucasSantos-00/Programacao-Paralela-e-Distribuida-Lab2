@@ -29,7 +29,7 @@ public class CalcClient {
                 
                 String input = sc.nextLine().trim();
                 if (input.isEmpty()) {
-                    System.out.println("Por favor, digite uma opção válida.");
+                    System.out.println("Por favor, digite uma opção valida.");
                     continue;
                 }
                 
@@ -37,7 +37,7 @@ public class CalcClient {
                 try {
                     opt = Integer.parseInt(input);
                 } catch (NumberFormatException e) {
-                    System.out.println("Opção inválida. Por favor, digite um número.");
+                    System.out.println("Opção invalida. Por favor, digite um numero.");
                     continue;
                 }
                 
@@ -47,7 +47,7 @@ public class CalcClient {
                 }
                 
                 if (opt < 1 || opt > 4) {
-                    System.out.println("Opção inválida. Escolha entre 1-4 ou 0 para sair.");
+                    System.out.println("Opção invalida. Escolha entre 1-4 ou 0 para sair.");
                     continue;
                 }
                 
@@ -56,7 +56,7 @@ public class CalcClient {
                 try {
                     a = Double.parseDouble(sc.nextLine().trim());
                 } catch (NumberFormatException e) {
-                    System.out.println("Erro: Operando A deve ser um número válido.");
+                    System.out.println("Erro: Operando A deve ser um numero valido.");
                     continue;
                 }
                 
@@ -65,7 +65,7 @@ public class CalcClient {
                 try {
                     b = Double.parseDouble(sc.nextLine().trim());
                 } catch (NumberFormatException e) {
-                    System.out.println("Erro: Operando B deve ser um número válido.");
+                    System.out.println("Erro: Operando B deve ser um número valido.");
                     continue;
                 }
                 
@@ -90,7 +90,7 @@ public class CalcClient {
                             break;
                     }
                 } catch (RemoteException ex) {
-                    System.err.println("Erro na operação remota: " + ex.getMessage());
+                    System.err.println("Erro na operaçao remota: " + ex.getMessage());
                 } catch (Exception ex) {
                     System.err.println("Erro inesperado: " + ex.getMessage());
                     ex.printStackTrace();

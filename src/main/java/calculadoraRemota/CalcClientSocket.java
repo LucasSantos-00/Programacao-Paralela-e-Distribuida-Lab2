@@ -17,7 +17,7 @@ public class CalcClientSocket {
         ) {
             System.out.println("Conectando ao servidor " + host + ":" + port + "...");
             
-            // Lê mensagens iniciais do servidor
+            // Le as mensagens iniciais do servidor
             String line;
             while ((line = input.readLine()) != null) {
                 System.out.println(line);

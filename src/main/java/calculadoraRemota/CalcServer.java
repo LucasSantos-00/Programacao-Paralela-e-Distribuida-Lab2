@@ -16,7 +16,7 @@ public class CalcServer {
 
         try (ServerSocket serverSocket = new ServerSocket(port)) {
             while (true) {
-                System.out.println("Aguardando conexão do cliente...");
+                System.out.println("Aguardando conexao do cliente...");
                 Socket clientSocket = serverSocket.accept();
                 System.out.println("Cliente conectado: " + clientSocket.getInetAddress());
 
@@ -71,13 +71,13 @@ class ClientHandler implements Runnable {
             String request;
             while ((request = input.readLine()) != null) {
                 if (request.equalsIgnoreCase("sair")) {
-                    output.println("Encerrando conexão...");
+                    output.println("Encerrando conexao...");
                     break;
                 }
 
                 String[] parts = request.split(" ");
                 if (parts.length != 3) {
-                    output.println("Formato inválido. Use: operacao numero1 numero2");
+                    output.println("Formato invalido. Use: operaçao numero1 numero2");
                     continue;
                 }
 
@@ -87,7 +87,7 @@ class ClientHandler implements Runnable {
                     n1 = Double.parseDouble(parts[1]);
                     n2 = Double.parseDouble(parts[2]);
                 } catch (NumberFormatException e) {
-                    output.println("Erro: números inválidos.");
+                    output.println("Erro: numeros invalidos.");
                     continue;
                 }
 
@@ -98,7 +98,7 @@ class ClientHandler implements Runnable {
                     case "mult": resultado = n1 * n2; break;
                     case "div":
                         if (n2 == 0) {
-                            output.println("Erro: divisão por zero.");
+                            output.println("Erro: divisao por zero.");
                             continue;
                         }
                         resultado = n1 / n2;
@@ -117,7 +117,7 @@ class ClientHandler implements Runnable {
         } finally {
             try {
                 socket.close();
-                System.out.println("Conexão encerrada.");
+                System.out.println("Conexao encerrada.");
             } catch (IOException e) {
                 System.err.println("Erro ao fechar socket: " + e.getMessage());
             }
