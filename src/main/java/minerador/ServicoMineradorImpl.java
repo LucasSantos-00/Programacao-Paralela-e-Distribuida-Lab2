@@ -142,10 +142,37 @@ public class ServicoMineradorImpl extends UnicastRemoteObject implements Servico
     
     public static void main(String[] args) {
         try {
-            int porta = (args.length >= 1) ? Integer.parseInt(args[0]) : 1099;
-            String nomeServico = (args.length >= 2) ? args[1] : "ServicoMinerador";
+            String hostname = obterEnderecoIP();
+            int porta = 1099;
+            String nomeServico = "ServicoMinerador";
             
-            System.setProperty("java.rmi.server.hostname", "localhost");
+            if (args.length >= 1) {
+                if (args[0].matches("\\d+")) {
+                    porta = Integer.parseInt(args[0]);
+                    if (args.length >= 2) {
+                        nomeServico = args[1];
+                    }
+                } else {
+                    hostname = args[0];
+                    if (args.length >= 2) {
+                        porta = Integer.parseInt(args[1]);
+                        if (args.length >= 3) {
+                            nomeServico = args[2];
+                        }
+                    }
+                }
+            }
+            
+            // Se hostname nao for localhost, configura para aceitar conexoes remotas
+            // O registry aceita conexoes de qualquer IP por padrao
+            if (!hostname.equals("localhost")) {
+                System.setProperty("java.rmi.server.hostname", hostname);
+            }
+            System.out.println("[SERVIDOR] Configurado para aceitar conexoes:");
+            System.out.println("[SERVIDOR]   - Local: localhost:" + porta);
+            if (!hostname.equals("localhost")) {
+                System.out.println("[SERVIDOR]   - Rede: " + hostname + ":" + porta);
+            }
             
             try {
                 LocateRegistry.createRegistry(porta);
@@ -160,6 +187,11 @@ public class ServicoMineradorImpl extends UnicastRemoteObject implements Servico
             System.out.println("[SERVIDOR] Servico '" + nomeServico + "' registrado com sucesso no registro RMI");
             System.out.println("[SERVIDOR] Servidor pronto para receber conexoes de clientes");
             System.out.println("[SERVIDOR] Servidor rodando na porta " + porta + " - Pressione Ctrl+C para encerrar");
+            System.out.println("[SERVIDOR] Clientes podem conectar usando:");
+            System.out.println("[SERVIDOR]   - Local: localhost:" + porta);
+            if (!hostname.equals("localhost")) {
+                System.out.println("[SERVIDOR]   - Rede: " + hostname + ":" + porta);
+            }
             
             while (true) {
                 Thread.sleep(1000);
@@ -171,6 +203,27 @@ public class ServicoMineradorImpl extends UnicastRemoteObject implements Servico
             System.err.println("[ERRO] Falha ao iniciar o servidor RMI:");
             e.printStackTrace();
         }
+    }
+    
+    private static String obterEnderecoIP() {
+        try {
+            java.util.Enumeration<java.net.NetworkInterface> interfaces = java.net.NetworkInterface.getNetworkInterfaces();
+            while (interfaces.hasMoreElements()) {
+                java.net.NetworkInterface networkInterface = interfaces.nextElement();
+                if (networkInterface.isUp() && !networkInterface.isLoopback()) {
+                    java.util.Enumeration<java.net.InetAddress> addresses = networkInterface.getInetAddresses();
+                    while (addresses.hasMoreElements()) {
+                        java.net.InetAddress addr = addresses.nextElement();
+                        if (!addr.isLoopbackAddress() && addr instanceof java.net.Inet4Address) {
+                            return addr.getHostAddress();
+                        }
+                    }
+                }
+            }
+        } catch (Exception e) {
+            // Se nao conseguir obter IP, usa localhost
+        }
+        return "localhost";
     }
 }
 

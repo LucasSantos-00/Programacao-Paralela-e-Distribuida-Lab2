@@ -129,6 +129,13 @@ scripts\calculadora\windows\executar-cliente.bat
 ./scripts/calculadora/linux-mac/executar-cliente.sh
 ```
 
+**Acesso de outra máquina na rede:**
+- O servidor detecta automaticamente o IP da máquina
+- No cliente, passe o IP do servidor como primeiro argumento:
+  ```bash
+  java -cp target/classes calculadoraRemota.CalcClient [IP_DO_SERVIDOR] [PORTA]
+  ```
+
 ### Minerador de Criptomoedas
 
 ```bash
@@ -140,6 +147,51 @@ scripts\minerador\windows\executar-minerador-cliente.bat
 ./scripts/minerador/linux-mac/executar-minerador-servidor.sh
 ./scripts/minerador/linux-mac/executar-minerador-cliente.sh
 ```
+
+**Acesso de outra máquina na rede:**
+- O servidor detecta automaticamente o IP da máquina
+- No cliente, passe o IP do servidor como primeiro argumento:
+  ```bash
+  java -cp target/classes minerador.ClienteMinerador [IP_DO_SERVIDOR] [PORTA]
+  ```
+
+### Acesso Local e Remoto
+
+**Sim, os projetos suportam acesso tanto local (localhost) quanto remoto (outras máquinas na mesma rede)!**
+
+**Como funciona:**
+
+1. **Servidor:** Ao iniciar, o servidor detecta automaticamente o endereço IP da máquina na rede local e exibe ambos os endereços (localhost e IP da rede)
+2. **Cliente:** Pode conectar usando `localhost` (na mesma máquina) ou o IP da rede (de outra máquina)
+
+**Exemplo prático:**
+
+**Máquina 1 (Servidor):**
+```bash
+java -cp target/classes calculadoraRemota.CalculatorImpl
+# Saída:
+# [SERVIDOR] Configurado para aceitar conexoes:
+# [SERVIDOR]   - Local: localhost:1099
+# [SERVIDOR]   - Rede: 192.168.1.100:1099
+```
+
+**Conexão Local (mesma máquina):**
+```bash
+java -cp target/classes calculadoraRemota.CalcClient localhost 1099
+```
+
+**Conexão Remota (outra máquina na rede):**
+```bash
+java -cp target/classes calculadoraRemota.CalcClient 192.168.1.100 1099
+```
+
+**Notas importantes:**
+- **Acesso local:** Use `localhost` ou `127.0.0.1` para conectar na mesma máquina
+- **Acesso remoto:** Use o IP exibido pelo servidor para conectar de outra máquina
+- **Firewall:** Certifique-se de que o firewall permite conexões nas portas utilizadas (1099 para RMI, 12345 para Socket)
+- **Rede:** As máquinas devem estar na mesma rede local para acesso remoto
+- **Socket:** O servidor Socket já aceita conexões de qualquer IP por padrão (local e remoto)
+- **RMI:** O registry RMI aceita conexões de qualquer IP por padrão, suportando ambos os acessos
 
 ---
 
@@ -157,6 +209,8 @@ scripts\minerador\windows\executar-minerador-cliente.bat
 - O servidor deve ser iniciado antes do cliente
 - Para Linux/Mac, é necessário dar permissão de execução aos scripts (chmod +x)
 - O sistema de mineração pode levar tempo dependendo da dificuldade do desafio
+- **Acesso remoto:** Os servidores detectam automaticamente o IP da máquina e podem ser acessados de outras máquinas na mesma rede
+- **Firewall:** Certifique-se de que as portas 1099 (RMI) e 12345 (Socket) estão abertas no firewall
 
 ---
 

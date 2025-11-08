@@ -5,8 +5,14 @@ import java.net.*;
 
 public class CalcServer {
     public static void main(String[] args) {
-        int port = (args.length >= 1) ? Integer.parseInt(args[0]) : 12345; // Porta do servidor
-        System.out.println("Servidor de cálculo iniciado na porta " + port);
+        int port = (args.length >= 1) ? Integer.parseInt(args[0]) : 12345;
+        String enderecoIP = obterEnderecoIP();
+        System.out.println("Servidor de calculo iniciado na porta " + port);
+        System.out.println("Servidor acessivel em:");
+        System.out.println("  - Local: localhost:" + port);
+        if (!enderecoIP.equals("localhost")) {
+            System.out.println("  - Rede: " + enderecoIP + ":" + port);
+        }
 
         try (ServerSocket serverSocket = new ServerSocket(port)) {
             while (true) {
@@ -21,6 +27,27 @@ public class CalcServer {
             System.err.println("Erro no servidor: " + e.getMessage());
             e.printStackTrace();
         }
+    }
+    
+    private static String obterEnderecoIP() {
+        try {
+            java.util.Enumeration<java.net.NetworkInterface> interfaces = java.net.NetworkInterface.getNetworkInterfaces();
+            while (interfaces.hasMoreElements()) {
+                java.net.NetworkInterface networkInterface = interfaces.nextElement();
+                if (networkInterface.isUp() && !networkInterface.isLoopback()) {
+                    java.util.Enumeration<java.net.InetAddress> addresses = networkInterface.getInetAddresses();
+                    while (addresses.hasMoreElements()) {
+                        java.net.InetAddress addr = addresses.nextElement();
+                        if (!addr.isLoopbackAddress() && addr instanceof java.net.Inet4Address) {
+                            return addr.getHostAddress();
+                        }
+                    }
+                }
+            }
+        } catch (Exception e) {
+            // Se nao conseguir obter IP, usa localhost
+        }
+        return "localhost";
     }
 }
 

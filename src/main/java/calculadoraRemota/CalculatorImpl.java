@@ -34,12 +34,22 @@ public class CalculatorImpl extends UnicastRemoteObject implements calculadora {
 
     public static void main(String[] args) {
         try {
-            // opcionalmente porta e nome podem vir via args
-            int port = (args.length >= 1) ? Integer.parseInt(args[0]) : 1099;
-            String serviceName = (args.length >= 2) ? args[1] : "CalculatorService";
+            // opcionalmente hostname, porta e nome podem vir via args
+            String hostname = (args.length >= 1) ? args[0] : obterEnderecoIP();
+            int port = (args.length >= 2) ? Integer.parseInt(args[1]) : 1099;
+            String serviceName = (args.length >= 3) ? args[2] : "CalculatorService";
 
             // Configura propriedades do sistema para RMI
-            System.setProperty("java.rmi.server.hostname", "localhost");
+            // Se hostname nao for localhost, configura para aceitar conexoes remotas
+            // O registry aceita conexoes de qualquer IP por padrao
+            if (!hostname.equals("localhost")) {
+                System.setProperty("java.rmi.server.hostname", hostname);
+            }
+            System.out.println("[SERVIDOR] Configurado para aceitar conexoes:");
+            System.out.println("[SERVIDOR]   - Local: localhost:" + port);
+            if (!hostname.equals("localhost")) {
+                System.out.println("[SERVIDOR]   - Rede: " + hostname + ":" + port);
+            }
 
             // cria registry local se preciso
             try {
@@ -54,6 +64,11 @@ public class CalculatorImpl extends UnicastRemoteObject implements calculadora {
             registry.rebind(serviceName, obj);
             System.out.println("CalculatorService bound no registro RMI. Pronto para receber chamadas.");
             System.out.println("Servidor rodando na porta " + port + ". Pressione Ctrl+C para encerrar.");
+            System.out.println("Clientes podem conectar usando:");
+            System.out.println("  - Local: localhost:" + port);
+            if (!hostname.equals("localhost")) {
+                System.out.println("  - Rede: " + hostname + ":" + port);
+            }
 
             // Mantém o servidor rodando
             while (true) {
@@ -66,5 +81,26 @@ public class CalculatorImpl extends UnicastRemoteObject implements calculadora {
             System.err.println("Erro ao iniciar o servidor RMI:");
             e.printStackTrace();
         }
+    }
+    
+    private static String obterEnderecoIP() {
+        try {
+            java.util.Enumeration<java.net.NetworkInterface> interfaces = java.net.NetworkInterface.getNetworkInterfaces();
+            while (interfaces.hasMoreElements()) {
+                java.net.NetworkInterface networkInterface = interfaces.nextElement();
+                if (networkInterface.isUp() && !networkInterface.isLoopback()) {
+                    java.util.Enumeration<java.net.InetAddress> addresses = networkInterface.getInetAddresses();
+                    while (addresses.hasMoreElements()) {
+                        java.net.InetAddress addr = addresses.nextElement();
+                        if (!addr.isLoopbackAddress() && addr instanceof java.net.Inet4Address) {
+                            return addr.getHostAddress();
+                        }
+                    }
+                }
+            }
+        } catch (Exception e) {
+            // Se nao conseguir obter IP, usa localhost
+        }
+        return "localhost";
     }
 }

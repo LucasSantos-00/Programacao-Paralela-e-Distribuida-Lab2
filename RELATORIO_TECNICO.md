@@ -625,5 +625,35 @@ Projeto/
 
 ---
 
+## 7. Referências - para implementaçao e resoluçao de erros
+
+1. **Oracle. Java RMI - The Java Tutorials.** Oracle Corporation, 2024. Disponível em: https://docs.oracle.com/javase/tutorial/rmi/. Acesso em: 2025. Documentação oficial sobre Remote Method Invocation (RMI) em Java, incluindo conceitos fundamentais, exemplos de implementação e melhores práticas.
+
+2. **Oracle. Java Sockets - Java Platform, Standard Edition Documentation.** Oracle Corporation, 2024. Disponível em: https://docs.oracle.com/javase/8/docs/api/java/net/Socket.html. Acesso em: 2025. Documentação oficial da API Java para programação com sockets TCP/IP, incluindo classes ServerSocket, Socket e exemplos de uso.
+
+3. **Stack Overflow. "How to calculate SHA-1 hash in Java?"** Stack Overflow, 2015. Disponível em: https://stackoverflow.com/questions/4895523/java-string-to-sha1. Acesso em: 2025. Discussão sobre implementação de hash SHA-1 em Java, incluindo exemplos de código e uso da classe MessageDigest.
+
+4. **Stack Overflow. "Java RMI - java.rmi.ConnectException: Connection refused."** Stack Overflow, 2017. Disponível em: https://stackoverflow.com/questions/15685686/java-rmi-connectexception-connection-refused-to-host. Acesso em: 2025. Discussão detalhada sobre erros de conexão RMI, configuração de hostname, problemas de firewall e soluções para conexões remotas em redes locais.
+
+5. **Oracle. Java Cryptography Architecture (JCA) Reference Guide.** Oracle Corporation, 2024. Disponível em: https://docs.oracle.com/javase/8/docs/technotes/guides/security/crypto/CryptoSpec.html. Acesso em: 2025. Documentação oficial sobre criptografia em Java, incluindo MessageDigest, algoritmos de hash (SHA-1, SHA-256), e implementação de validação criptográfica.
+
+6. **DevMedia. "Uma introdução ao RMI em Java."** DevMedia, 2024. Disponível em: https://www.devmedia.com.br/uma-introducao-ao-rmi-em-java/28681. Acesso em: 2025. Tutorial introdutório sobre Remote Method Invocation em Java, incluindo conceitos fundamentais, arquitetura cliente-servidor, interfaces remotas, classes UnicastRemoteObject e exemplos práticos de implementação.
+
+### Nota sobre as Referências
+
+Durante o desenvolvimento, várias referências foram **cruciais para resolver erros técnicos**:
+
+- **Referências 1 e 6 (Oracle RMI e DevMedia):** Essenciais para implementar interfaces remotas, UnicastRemoteObject e registro RMI, evitando erros de compilação e runtime.
+
+- **Referência 3 (Stack Overflow - SHA-1):** Fundamental para implementar corretamente o hash SHA-1, especialmente na conversão de strings para bytes e uso da classe MessageDigest.
+
+- **Referência 4 (Stack Overflow - Connection Refused):** Crítica para resolver problemas de conexão RMI em redes locais, incluindo configuração de hostname e firewall.
+
+- **Referência 5 (Oracle JCA):** Importante para entender a arquitetura de criptografia Java e garantir validação correta de hash no sistema de mineração.
+
+Essas referências forneceram soluções práticas que aceleraram significativamente a resolução de bugs durante o desenvolvimento.
+
+---
+
 **Fim do Relatório**
 
